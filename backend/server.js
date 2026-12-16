@@ -4,6 +4,7 @@ const cors = require('cors')
 const helmet = require('helmet')
 const morgan = require('morgan')
 const connectDB = require('./config/db')
+const { observeProbeJson } = require('./middleware/apiImpact')
 // web-push setup (optional)
 try {
   const webpush = require('web-push')
@@ -70,7 +71,7 @@ app.use('/api/slack',          require('./routes/slack'))
 app.use('/api/notifications',  require('./routes/notifications'))
 
 // Health check
-app.get('/api/health', (req, res) => res.json({ status: 'ok', env: process.env.NODE_ENV }))
+app.get('/api/health', observeProbeJson('/api/health', ['/status']), (req, res) => res.json({ status: 'ok', env: process.env.NODE_ENV }))
 
 // 404 handler
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }))
