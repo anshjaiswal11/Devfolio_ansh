@@ -24,11 +24,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string"
-                    }
-                  },
+                  "properties": {},
                   "additionalProperties": true
                 }
               }
@@ -54,11 +50,7 @@
                   "properties": {
                     "portal": {
                       "type": "object",
-                      "properties": {
-                        "isActive": {
-                          "type": "boolean"
-                        }
-                      }
+                      "properties": {}
                     }
                   },
                   "additionalProperties": true
